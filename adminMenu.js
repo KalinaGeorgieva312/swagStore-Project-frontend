@@ -466,3 +466,30 @@ function hide(){
         }
     }
 }
+
+async function sendNewUser(btn){
+    const newName = document.getElementById('newName').value;
+    const newFunds = document.getElementById('newBalance').value;
+    const newPassw = document.getElementById('password').value;
+    const newDropdown = document.getElementById('dropdown');
+    console.log(newDropdown);
+    const yesno = newDropdown.value;
+    console.log(yesno);
+    console.log(JSON.stringify({Username: newName, Balance: newFunds, Password: newPassw, isAdmin: yesno}));
+
+    const response = await fetch (urlLocalHost + "/api/admin/addNewUser", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({Username: newName, Balance: newFunds, Password: newPassw, isAdmin: yesno})
+    });
+
+    if(!response.ok) {
+        console.log("Didn't send.");
+        alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
+    } else {
+        console.log("Sent.");
+        alert("Der User mit Username: " + newName + " war zum Userliste hinzugefügt.");
+    }
+}
