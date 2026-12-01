@@ -97,16 +97,16 @@ async function submitNewPrice(inputId, inputPrice) {
             alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
         } else {
             console.log("Submitted successfully!");
-            const valueID = document.getElementById('idInput').value;
-            propertyOverwrite(valueID);
             alert("Änderung erfolgreich! Der Produkt mit ID " + inputId + " hat der neuen Preis " + inputPrice + "€");
             inputPrice = document.getElementById('priceInput').value = "";
+            document.getElementById('product-container').replaceChildren();
+            loadAllProducts();
         }
 }
 
 async function submitNewColor(btn) {
     const idForInput = document.getElementById('inputForId').value;
-    const colorInput = document.getElementById('colorInput').value;
+    let colorInput = document.getElementById('colorInput').value;
 
     const response = await fetch (urlLocalHost + "/api/admin/changeColor", {
         method: 'POST',
@@ -121,16 +121,16 @@ async function submitNewColor(btn) {
         alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
     } else {
         console.log("Sent successfully");
-        const valueID = document.getElementById('inputForId').value;
-        propertyOverwrite(valueID);
         alert("Änderung erfolgreich! Der Produkt mit ID " + idForInput + " hat die neue Farbe " + colorInput);
         colorInput = document.getElementById('colorInput').value = "";
+        document.getElementById('product-container').replaceChildren();
+        loadAllProducts();
     }
 }
 
 async function submitNewBrand(btn){
     const idProduct = document.getElementById('inputid').value;
-    const brandInput = document.getElementById('brandInput').value;
+    let brandInput = document.getElementById('brandInput').value;
 
     const response = await fetch (urlLocalHost + "/api/admin/changeBrand", {
         method: 'POST',
@@ -145,10 +145,10 @@ async function submitNewBrand(btn){
         alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
     } else {
         console.log("Sent.");
-        const valueID = document.getElementById('inputid').value;
-        propertyOverwrite(valueID);
         alert("Änderung erfolgreich! Der Produkt mit ID " + idProduct + " hat der neuen Brand " + brandInput);
         brandInput = document.getElementById('brandInput').value = "";
+        document.getElementById('product-container').replaceChildren();
+        loadAllProducts();
     }
 }
 
@@ -235,36 +235,6 @@ function addButtons(parentElement, id1, id2, id3){
 	parentElement.appendChild(addButton);
 }
 
-function propertyOverwrite(valueID){
-    const targetLi = document.getElementById(valueID);
-    const liText = targetLi.textContent;
-    let result = "";
-
-    const inputPrice = document.getElementById('priceInput').value;
-    const inputColor = document.getElementById('colorInput').value;
-    const inputBrand = document.getElementById('brandInput').value;
-
-    if(inputPrice != "") {
-        result = liText.replace(/(Price:)(.+?)(?=€)/, "Price: " + inputPrice);
-        console.log("Price " + result);
-    }
-
-    else if(inputColor != ""){
-        result = targetLi.textContent.split('Color:')[0];
-        result += "Color: " + inputColor;
-        console.log("Color " + result);
-    }
-
-    else if(inputBrand != "") {
-        result = liText.replace(/(Brand:)(.+?)(?=Price)/, "Brand: " + inputBrand + ", ");
-        console.log("Brand " + result);
-    }
-
-    const btn = targetLi.querySelector('button');
-    targetLi.textContent = result;
-    if (btn) targetLi.appendChild(btn);
-}
-
 function hidden() {
     const content = document.getElementsByClassName('content');
     for(let i = 0; i < content.length; i++){
@@ -338,7 +308,8 @@ async function submitNewUsername(btn) {
         alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
     } else {
         console.log("Sent successfully");
-        propertyOverwriteU(oldUsername);
+        document.getElementById('allUsers').replaceChildren();
+        loadAllUsers();
         alert("Änderung erfolgreich! Der User mit Username " + oldUsername + " hat die neue Username: " + newUsername);
         oldUsername = document.getElementById('oldUsername').value = "";
         newUsername = document.getElementById('newUsername').value = "";
@@ -364,7 +335,9 @@ async function addUserBalance(btn){
         alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
     } else {
         console.log("Sent.");
-        propertyOverwriteU(currentUname);
+        document.getElementById('allUsers').replaceChildren();
+        loadAllUsers();
+
         alert("Änderung erfolgreich! Der User mit Username " + currentUname + " hat " + balance + "€ zum Konto hinzugefügt.");
         balance = document.getElementById('balance').value = "";
     }
@@ -419,42 +392,6 @@ function drawUsers(){
         ul.appendChild(li);
         addButtons(li, oldUsername, currentUname, username);
     });
-}
-
-function propertyOverwriteU(valueID){
-    const targetLi = document.getElementById(valueID);
-
-    if(!targetLi) {
-        console.log("No li element found.");
-        alert("Fehler! Bitte versuchen Sie es erneut.");
-        return;
-    }
-
-    console.log(targetLi);
-    const liText = targetLi.textContent;
-    let result = "";
-
-    const newUsername = document.getElementById('newUsername').value;
-    const balance = document.getElementById('balance').value;
-
-    if(newUsername != "") {
-        result = liText.replace(/(Username:)(.+?)(?=,)/, "Username: " + newUsername);
-        console.log("Username " + result);
-        targetLi.id = newUsername;
-    }
-
-    else if(balance != ""){
-        result = targetLi.textContent.split('Kontostand:')[0];
-        const currentBalance = parseFloat(targetLi.dataset.balance);
-        const newBalance = parseFloat(balance);
-        result += "Kontostand: "  + (currentBalance + newBalance) + "€";
-        targetLi.dataset.balance = currentBalance + newBalance;
-        console.log("Kontostand " + result);
-    }
-
-    const btn = targetLi.querySelector('button');
-    targetLi.textContent = result;
-    if (btn) targetLi.appendChild(btn);
 }
 
 function visibility(divId) {
