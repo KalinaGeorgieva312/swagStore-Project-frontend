@@ -199,8 +199,8 @@ async function drawProducts() {
         const li = document.createElement("li");
                 li.id = p.index;
 				li.class = p.index;
-                console.log(li.class);
-				li.dataset.index = p.index;
+                //console.log(li.class);
+				//li.dataset.index = p.index;
                 //console.log(li.dataset.index);
 				li.textContent = "Index: " + p.index + ", Brand: " + p.brand + ", Price: " + p.priceEuro + "€, Type: " + p.type + ", Color: " + p.color;
                 div.appendChild(li);
@@ -227,9 +227,9 @@ function addButtons(parentElement, id1, id2, id3){
         addButton.style.marginBottom = "10px";
 
 	addButton.addEventListener("click", () => {
-        id1.value = parentElement.class;
-        id2.value = parentElement.class;
-        id3.value = parentElement.class;
+        id1.value = parentElement.id;
+        id2.value = parentElement.id;
+        id3.value = parentElement.id;
 	});
 
 	parentElement.appendChild(addButton);
@@ -419,6 +419,13 @@ function drawUsers(){
 
 function propertyOverwriteU(valueID){
     const targetLi = document.getElementById(valueID);
+
+    if(!targetLi) {
+        console.log("No li element found.");
+        alert("Fehler! Bitte versuchen Sie es erneut.");
+        return;
+    }
+
     console.log(targetLi);
     const liText = targetLi.textContent;
     let result = "";
@@ -429,6 +436,7 @@ function propertyOverwriteU(valueID){
     if(newUsername != "") {
         result = liText.replace(/(Username:)(.+?)(?=,)/, "Username: " + newUsername);
         console.log("Username " + result);
+        targetLi.id = newUsername;
     }
 
     else if(balance != ""){
@@ -436,6 +444,7 @@ function propertyOverwriteU(valueID){
         const currentBalance = parseFloat(targetLi.dataset.balance);
         const newBalance = parseFloat(balance);
         result += "Kontostand: "  + (currentBalance + newBalance) + "€";
+        targetLi.dataset.balance = currentBalance + newBalance;
         console.log("Kontostand " + result);
     }
 
