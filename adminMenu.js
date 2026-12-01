@@ -302,6 +302,10 @@ async function sendNewProduct(btn){
     } else {
         console.log("Sent.");
         alert("Der Produkt mit Brand: " + newBrand + ", Preis: " + newPrice + "€, Typ: " + newType + ", Color: " + newColor + " war zum Produktliste hinzugefügt.");
+        document.getElementById('newBrand').value = "";
+        document.getElementById('newPrice').value = "";
+        document.getElementById('newType').value = "";
+        document.getElementById('newColor').value = "";
     }
 }
 
@@ -500,5 +504,8 @@ async function sendNewUser(btn){
     } else {
         console.log("Sent.");
         alert("Der User mit Username: " + newName + " war zum Userliste hinzugefügt.");
+        document.getElementById('newName').value = "";
+        document.getElementById('newBalance').value = "";
+        document.getElementById('password').value = "";
     }
 }
