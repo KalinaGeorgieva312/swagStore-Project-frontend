@@ -9,7 +9,7 @@
 <body style ="background-color:powderblue;">
 	<style>   
 
-    .priceChange, .colorChange, .brandChange {
+    .change {
         display: flex;
 	    flex-direction: column;
         align-items: left;
@@ -37,43 +37,22 @@
     <h1 id="adminHeader" style="font-family: verdana; margin-left: 300px; margin-top: 60px;"></h1>
     <div id="contentContainer" style="display: flex; font-family: verdana;">
         <div id="group1" style="flex:1; position:fixed; width: 800px;">
-            <h4 style="font-family: verdana; margin-top: 60px; margin-left: 300px;">Produktpreis verändern:</h4>
-            <div class="priceChange">
-                <div class="productID">
-                    <label>Produkt ID:</label>
-                    <input/ id = "idInput"; autocomplete = "off" style="width: 150px;">
-                </div>
-                <div class="newPrice">
-                    <label>Neuer Preis:</label>
-                    <input/ id="priceInput"; autocomplete="off" style="width: 150px;">
-                </div>
-                <button id="submit" style="background-color: mintcream; cursor: pointer; width: 150px; font-family: verdana;" type="submit">Absenden</button>
-            </div>
+            <h4 style="font-family: verdana; margin-top: 60px; margin-left: 300px;">Produkteigenschaften ändern:</h4>
+            <div class="change" id="productChange">
+                <label>Produkt ID:</label>
+                    <input/ id = "index"; autocomplete = "off" style="width: 150px;">
+                    <label>Brand:</label>
+                    <input/ id = "brand"; autocomplete = "off" style="width: 150px;">
 
-            <h4 style="font-family: verdana; margin-top: 60px; margin-left: 300px;">Produktfarbe verändern:</h4>
-            <div class="colorChange">
-                <div class="ID">
-                    <label>Produkt ID:</label>
-                    <input/ id = "inputForId"; autocomplete = "off" style="width: 150px;">
-                </div>
-                <div class="newcolor">
-                    <label>Neuer Farbe:</label>
-                    <input/ id="colorInput"; autocomplete="off" style="width: 150px;">
-                </div>
-                <button id="submitColor" style="background-color: mintcream; cursor: pointer; width: 150px; font-family: verdana;" type="submit" onclick="submitNewColor(this)">Absenden</button>
-            </div>
+                    <label>Preis (€):</label>
+                    <input/ id = "priceEuro"; autocomplete = "off" style="width: 150px;">
 
-            <h4 style="font-family: verdana; margin-top: 60px; margin-left: 300px;">Produkt Brand verändern:</h4>
-            <div class="brandChange">
-                <div class="ID">
-                    <label>Produkt ID:</label>
-                    <input/ id = "inputid"; autocomplete = "off" style="width: 150px;">
-                </div>
-                <div class="newbrand">
-                    <label>Neuer Brand:</label>
-                    <input/ id="brandInput"; autocomplete="off" style="width: 150px;">
-                </div>
-                <button id="submitBrand" style="background-color: mintcream; cursor: pointer; width: 150px; font-family: verdana;" type="submit" onclick="submitNewBrand(this)">Absenden</button>
+                    <label>Typ:</label>
+                    <input/ id = "type"; autocomplete = "off" style="width: 150px;">
+
+                    <label>Farbe:</label>
+                    <input/ id = "color"; autocomplete = "off" style="width: 150px;">
+                    <button id="submitProduct" style="background-color: mintcream; cursor: pointer; font-family: verdana; width: 150px;" type="submit" onclick="submitChangedProduct(this)">Absenden</button>
             </div>
         </div>
 
@@ -88,7 +67,7 @@
             <label>Brand:</label>
             <input/ id = "newBrand"; autocomplete = "off" style="width: 150px;">
 
-            <label>Preis:</label>
+            <label>Preis (€):</label>
             <input/ id = "newPrice"; autocomplete = "off" style="width: 150px;">
 
             <label>Typ:</label>
@@ -96,37 +75,34 @@
 
             <label>Farbe:</label>
             <input/ id = "newColor"; autocomplete = "off" style="width: 150px;">
-            <button id="submitProduct" style="background-color: mintcream; cursor: pointer; font-family: verdana; width: 150px;" type="submit" onclick="sendNewProduct(this)">Absenden</button>
+            <button id="submitNewProduct" style="background-color: mintcream; cursor: pointer; font-family: verdana; width: 150px;" type="submit" onclick="sendNewProduct(this)">Absenden</button>
         </div>
     </div>
 
     <div id="switch" class="switchUser" style="display: flex; font-family: verdana;">
         <div id="group1" style="flex:1; position: absolute; align-items: center; margin-left: 300px;">
-            <h4 style="font-family: verdana; margin-top: 60px;">Username verändern:</h4>
-            <label>Aktueller Username:</label>
-            <input/ id="oldUsername"; autocomplete="off" style="width: 150px">
-
-            <label>Neuer Username:</label>
-            <input/ id="newUsername"; autocomplete="off" style="width: 150px">
-
-            <button id="submitUsername" style="background-color: mintcream; cursor: pointer; width: 150px; font-family: verdana;" type="submit" onclick="submitNewUsername(this)">Absenden</button>
-
-            <h4 style="font-family: verdana; margin-top: 60px;">Benutzerguthaben hinzufügen:</h4>
+            <h4 style="font-family: verdana; margin-top: 60px;">Nutzerdaten ändern:</h4>
+            <label>Id:</label>
+            <input/ id="id"; autocomplete="off" style="width: 150px;">
+            
             <label>Username:</label>
-            <input/ id="username"; autocomplete="off" style="width: 150px">
+            <input/ id = "userName"; autocomplete = "off" style="width: 150px;">
 
-            <label>Benutzerguthaben:</label>
-            <input/ id="balance"; autocomplete="off" style="width: 150px">
-            <button id="submitBalance" style="background-color: mintcream; cursor: pointer; width: 150px; font-family: verdana;" type="submit" onclick="addUserBalance(this)">Absenden</button>
+            <label>Kontostand:</label>
+            <input/ id = "balance"; autocomplete = "off" style="width: 150px;">
 
-            <h4 style="font-family: verdana; margin-top: 60px;">Password verändern:</h4>
-            <label>Username:</label>
-            <input/ id="pwUsername"; autocomplete="off" style="width: 150px">
+            <label>Password:</label>
+            <input/ id = "pw"; autocomplete = "off" style="width: 150px;" type="password">
 
-            <label>Neues Password:</label>
-            <input/ id="newPassword"; autocomplete="off" style="width: 150px" type="password">
+            <label>Admin-Konto:</label>
+            <div class="select" style="width:300px;">
+                <select id="dropdownMenu">
+                    <option value="false">Nein</option>
+                    <option value="true">Ja</option>
+                </select>
+            </div>
 
-            <button id="submitPassword" style="background-color: mintcream; cursor: pointer; width: 150px; font-family: verdana;" type="submit" onclick="sendNewPassword(this)">Absenden</button>
+            <button id="submitChangedUser" style="background-color: mintcream; cursor: pointer; width: 150px; font-family: verdana; margin-top: 10px;" type="submit" onclick="submitChangedUser(this)">Absenden</button>
         </div>  
     </div>
     <div id="group2" style="flex:1; margin-left: 800px;">
@@ -141,7 +117,7 @@
             <label>Username:</label>
             <input/ id = "newName"; autocomplete = "off" style="width: 150px;">
 
-            <label>Balance:</label>
+            <label>Kontostand:</label>
             <input/ id = "newBalance"; autocomplete = "off" style="width: 150px;">
 
             <label>Password:</label>
