@@ -9,57 +9,24 @@ var visibleDivId = null;
 loadAllProducts();
 loadAllUsers();
 
-const inputID = document.getElementById('idInput').value;
-const inputPrice = document.getElementById('priceInput').value;
+var strings = ["brand", "type", "color", "newBrand", "newType", "newColor"];
+strings.forEach(s => {
+    stringInputs(document.getElementById(s));
+});
 
-const submitButton = document.getElementById("submit");
+var numbers = ["index", "priceEuro", "newPrice", "balance", "newBalance"];
+numbers.forEach(n => {
+    numberInputs(document.getElementById(n));
+});
 
-submitButton.addEventListener("click", function () { submitNewPrice(inputID, inputPrice); })
-
-const priceProduct = document.getElementById("priceInput");
-numberInputs(priceProduct);
-const productId = document.getElementById("idInput");
-numberInputs(productId);
-const idForInput = document.getElementById('inputForId');
-numberInputs(idForInput);
-const colorInput = document.getElementById('colorInput');
-stringInputs(colorInput);
-const idProduct = document.getElementById('inputid');
-numberInputs(idProduct);
-const brandInput = document.getElementById('brandInput')
-stringInputs(brandInput);
-
-const newBrand = document.getElementById('newBrand');
-stringInputs(newBrand);
-const newPrice = document.getElementById('newPrice');
-numberInputs(newPrice);
-const newType = document.getElementById('newType');
-stringInputs(newType);
-const newColor = document.getElementById('newColor');
-stringInputs(newColor);
-
-const oldUname = document.getElementById('oldUsername');
-noSpecialChar(oldUname);
-const newUname = document.getElementById('newUsername');
-noSpecialChar(newUname);
-const currentUname = document.getElementById('username');
-noSpecialChar(currentUname);
-const balance = document.getElementById('balance');
-numberInputs(balance);
-const uName = document.getElementById('pwUsername');
-noSpecialChar(uName);
-
-const newUsername = document.getElementById('');
-noSpecialChar(newUsername);
-const newBalance = document.getElementById('');
-numberInputs(newBalance);
+var specialChars = ["userName", "newName"];
+specialChars.forEach(ch => {
+    noSpecialChar(document.getElementById(ch));
+});
 
 function displayText() {
-//const token = localStorage.getItem('token');
-//const tokenObject = JSON.parse(token);
-//const currentUsername = tokenObject.userName;
 const bigHeader = document.getElementById('adminHeader');
-bigHeader.textContent = "Willkommen zum Admin Menu"; //+ currentUsername;
+bigHeader.textContent = "Willkommen zum Admin Menu";
 }
 
 function numberInputs(domElement) {
@@ -77,67 +44,25 @@ function stringInputs(domElement) {
 function noSpecialChar(domElement) {
     domElement.addEventListener('input', function(e) {
         this.value = this.value.replace(/[^a-zA-Z0-9]/g, '')
-    })
-}
-
-async function submitNewPrice(inputId, inputPrice) {
-    inputId = document.getElementById('idInput').value;
-    inputPrice = document.getElementById('priceInput').value;
-
-    const response = await fetch (urlLocalHost + "/api/admin/changePrice", {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json'
-			},
-			body: JSON.stringify({Index: inputId, PriceEuro: inputPrice})
-		});
-    
-        if(!response.ok){
-            console.log("Couldnt submit results.")
-            alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
-        } else {
-            console.log("Submitted successfully!");
-            alert("Änderung erfolgreich! Der Produkt mit ID " + inputId + " hat der neuen Preis " + inputPrice + "€");
-            inputPrice = document.getElementById('priceInput').value = "";
-            document.getElementById('product-container').replaceChildren();
-            loadAllProducts();
-        }
-}
-
-async function submitNewColor(btn) {
-    const idForInput = document.getElementById('inputForId').value;
-    let colorInput = document.getElementById('colorInput').value;
-
-    const response = await fetch (urlLocalHost + "/api/admin/changeColor", {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({Index: idForInput, Color: colorInput})
     });
-
-    if(!response.ok) {
-        console.log("Submission failed.");
-        alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
-    } else {
-        console.log("Sent successfully");
-        alert("Änderung erfolgreich! Der Produkt mit ID " + idForInput + " hat die neue Farbe " + colorInput);
-        colorInput = document.getElementById('colorInput').value = "";
-        document.getElementById('product-container').replaceChildren();
-        loadAllProducts();
-    }
 }
 
-async function submitNewBrand(btn){
-    const idProduct = document.getElementById('inputid').value;
-    let brandInput = document.getElementById('brandInput').value;
+async function submitChangedProduct(btn){
+    const idValue = document.getElementById('index').value;
+    const brandValue = document.getElementById('brand').value;
+    const priceValue = document.getElementById('priceEuro').value;
+    const typeValue = document.getElementById('type').value;
+    const colorValue = document.getElementById('color').value;
 
-    const response = await fetch (urlLocalHost + "/api/admin/changeBrand", {
+    const changedProduct = {index: idValue, brand: brandValue, priceEuro: priceValue, type: typeValue, color: colorValue};
+    console.log(JSON.stringify(changedProduct));
+
+    const response = await fetch (urlLocalHost + "/api/admin/changeProduct", {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({Index: idProduct, Brand: brandInput})
+        body: JSON.stringify(changedProduct)
     });
 
     if(!response.ok) {
@@ -145,8 +70,7 @@ async function submitNewBrand(btn){
         alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
     } else {
         console.log("Sent.");
-        alert("Änderung erfolgreich! Der Produkt mit ID " + idProduct + " hat der neuen Brand " + brandInput);
-        brandInput = document.getElementById('brandInput').value = "";
+        alert("Änderung erfolgreich! Der Produkt mit ID " + idValue + " war geändert.");
         document.getElementById('product-container').replaceChildren();
         loadAllProducts();
     }
@@ -170,9 +94,7 @@ async function loadAllBrands() {
 	const resultBrand = await fetch(urlBrands)
 	
 	const allBrands = await resultBrand.json();
-	const groupBrand = allBrands.slice(0, -5);
-	const brandNames = groupBrand.map(x=>x.brand);
-    return groupBrand;
+    return allBrands;
 }
 
 async function displayBrands() {
@@ -189,9 +111,6 @@ async function displayBrands() {
 
 async function drawProducts() {
     const div = document.getElementById("product-container");
-    const productId1 = document.getElementById('idInput');
-    const productId2 = document.getElementById('inputForId');
-    const productId3 = document.getElementById('inputid');
 
     let allProducts = [];
     allProducts = await displayBrands();
@@ -204,35 +123,8 @@ async function drawProducts() {
                 //console.log(li.dataset.index);
 				li.textContent = "Index: " + p.index + ", Brand: " + p.brand + ", Price: " + p.priceEuro + "€, Type: " + p.type + ", Color: " + p.color;
                 div.appendChild(li);
-                addButtons(li, productId1, productId2, productId3);
+                addButtons(li, p);
     });
-}
-
-function addButtons(parentElement, id1, id2, id3){
-
-	const addButton = document.createElement("button");
-	const imgs = document.createElement('img');
-		imgs.src = "images//buttons.jpg";
-		imgs.style.width = "20px";
-		imgs.style.height = "auto";
-		addButton.appendChild(imgs);
-
-		addButton.style.width = "50px";
-		addButton.style.padding = "6px 12px";
-  		addButton.style.marginLeft = "8px";      
-	
-        addButton.style.cursor = "pointer";
-        addButton.style.backgroundColor = "mintcream";
-        addButton.style.marginTop = "10px";
-        addButton.style.marginBottom = "10px";
-
-	addButton.addEventListener("click", () => {
-        id1.value = parentElement.id;
-        id2.value = parentElement.id;
-        id3.value = parentElement.id;
-	});
-
-	parentElement.appendChild(addButton);
 }
 
 function hidden() {
@@ -258,12 +150,14 @@ async function sendNewProduct(btn){
     const newType = document.getElementById('newType').value;
     const newColor = document.getElementById('newColor').value;
 
+    const newProduct = {Brand: newBrand, PriceEuro: newPrice, Type: newType, Color: newColor};
+
     const response = await fetch (urlLocalHost + "/api/admin/addNewProduct", {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({Brand: newBrand, PriceEuro: newPrice, Type: newType, Color: newColor})
+        body: JSON.stringify(newProduct)
     });
 
     if(!response.ok) {
@@ -272,10 +166,6 @@ async function sendNewProduct(btn){
     } else {
         console.log("Sent.");
         alert("Der Produkt mit Brand: " + newBrand + ", Preis: " + newPrice + "€, Typ: " + newType + ", Color: " + newColor + " war zum Produktliste hinzugefügt.");
-        document.getElementById('newBrand').value = "";
-        document.getElementById('newPrice').value = "";
-        document.getElementById('newType').value = "";
-        document.getElementById('newColor').value = "";
     }
 }
 
@@ -291,16 +181,22 @@ function newProduct(btn){
     }
 }
 
-async function submitNewUsername(btn) {
-    let oldUsername = document.getElementById('oldUsername').value;
-    let newUsername = document.getElementById('newUsername').value;
+async function submitChangedUser(btn) {
+    const idValue = document.getElementById('id').value;
+    const usernameValue = document.getElementById('userName').value;
+    const balanceValue = document.getElementById('balance').value;
+    const pwValue = document.getElementById('pw').value;
+    const adminValue = document.getElementById('dropdownMenu').value;
 
-    const response = await fetch (urlLocalHost + "/api/admin/changeUsername", {
+    const changedUser = {id: idValue, userName: usernameValue, balance: balanceValue, Password: pwValue, isAdmin: adminValue};
+    console.log(JSON.stringify(changedUser));
+
+    const response = await fetch (urlLocalHost + "/api/admin/changeUser", {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({oldUname: oldUsername, newUname: newUsername})
+        body: JSON.stringify(changedUser)
     });
 
     if(!response.ok) {
@@ -310,58 +206,7 @@ async function submitNewUsername(btn) {
         console.log("Sent successfully");
         document.getElementById('allUsers').replaceChildren();
         loadAllUsers();
-        alert("Änderung erfolgreich! Der User mit Username " + oldUsername + " hat die neue Username: " + newUsername);
-        oldUsername = document.getElementById('oldUsername').value = "";
-        newUsername = document.getElementById('newUsername').value = "";
-        document.getElementById('username').value = "";
-        document.getElementById('pwUsername').value = "";
-    }
-}
-
-async function addUserBalance(btn){
-    const currentUname = document.getElementById('username').value;
-    let balance = document.getElementById('balance').value;
-
-    const response = await fetch (urlLocalHost + "/api/admin/changeBalance", {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({Username: currentUname, Balance: balance})
-    });
-
-    if(!response.ok) {
-        console.log("Submission failed.");
-        alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
-    } else {
-        console.log("Sent.");
-        document.getElementById('allUsers').replaceChildren();
-        loadAllUsers();
-
-        alert("Änderung erfolgreich! Der User mit Username " + currentUname + " hat " + balance + "€ zum Konto hinzugefügt.");
-        balance = document.getElementById('balance').value = "";
-    }
-}
-
-async function sendNewPassword(btn){
-    const username = document.getElementById('pwUsername').value;
-    let password = document.getElementById('newPassword').value;
-
-    const response = await fetch (urlLocalHost + "/api/admin/changePassword", {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({Username: username, Password: password})
-    });
-
-    if(!response.ok) {
-        console.log("Submission failed.");
-        alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
-    } else {
-        console.log("Sent.");
-        alert("Änderung erfolgreich! Der User mit Username " + username + " hat ein neues password bekommen.");
-        password = document.getElementById('newPassword').value = "";
+        alert("Änderung erfolgreich! Der User mit Username " + usernameValue + " war verändert.");
     }
 }
 
@@ -377,9 +222,6 @@ async function loadAllUsers(){
 
 function drawUsers(){
     const ul = document.getElementById('allUsers');
-    const oldUsername = document.getElementById('oldUsername');
-    const currentUname = document.getElementById('username');
-    const username = document.getElementById('pwUsername');
 
     users.forEach(u => {
         const li = document.createElement("li");
@@ -390,8 +232,37 @@ function drawUsers(){
         li.textContent = "Username: " + u.userName + ", Admin: " + u.isAdmin + ", Kontostand: " + u.balance + "€";
 
         ul.appendChild(li);
-        addButtons(li, oldUsername, currentUname, username);
+        addButtons(li, u);
     });
+}
+
+function addButtons(parentElement, obj){
+
+	const addButton = document.createElement("button");
+	const imgs = document.createElement('img');
+		imgs.src = "images//buttons.jpg";
+		imgs.style.width = "20px";
+		imgs.style.height = "auto";
+		addButton.appendChild(imgs);
+
+		addButton.style.width = "50px";
+		addButton.style.padding = "6px 12px";
+  		addButton.style.marginLeft = "8px";      
+	
+        addButton.style.cursor = "pointer";
+        addButton.style.backgroundColor = "mintcream";
+        addButton.style.marginTop = "10px";
+        addButton.style.marginBottom = "10px";
+
+	addButton.addEventListener("click", () => {
+        //key is the property name of the object, e.g priceEuro; value is the value assigned to the property, e.g 20€
+        for(const [key, value] of Object.entries(obj)) {
+            const input = document.getElementById(key);
+            if(input) input.value = value;
+        }
+	});
+
+	parentElement.appendChild(addButton);
 }
 
 function visibility(divId) {
@@ -426,13 +297,15 @@ async function sendNewUser(btn){
     const yesno = newDropdown.value;
     console.log(yesno);
     console.log(JSON.stringify({Username: newName, Balance: newFunds, Password: newPassw, isAdmin: yesno}));
+    const newUser = {Username: newName, Balance: newFunds, Password: newPassw, isAdmin: yesno};
+    console.log(newUser);
 
     const response = await fetch (urlLocalHost + "/api/admin/addNewUser", {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({Username: newName, Balance: newFunds, Password: newPassw, isAdmin: yesno})
+        body: JSON.stringify(newUser)
     });
 
     if(!response.ok) {
@@ -441,8 +314,5 @@ async function sendNewUser(btn){
     } else {
         console.log("Sent.");
         alert("Der User mit Username: " + newName + " war zum Userliste hinzugefügt.");
-        document.getElementById('newName').value = "";
-        document.getElementById('newBalance').value = "";
-        document.getElementById('password').value = "";
     }
 }
