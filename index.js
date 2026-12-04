@@ -349,7 +349,7 @@ async function getBrands() {
 	const allBrands = await resultBrand.json();
 	allBrands.length = 14;
 	console.log(allBrands);
-	const brandNames = groupBrand.map(x=>x.brand);
+	const brandNames = allBrands.map(x=>x.brand);
 
 	brands = checkboxesBrand(brandNames);
 	return allBrands;
