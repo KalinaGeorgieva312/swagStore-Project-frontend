@@ -66,7 +66,7 @@ async function submitChangedProduct(btn){
     });
 
     if(!response.ok) {
-        alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
+        alert(await response.text());
     } else {
         alert("Änderung erfolgreich! Der Produkt mit ID " + idValue + " war geändert.");
         document.getElementById('product-container').replaceChildren();
@@ -162,7 +162,7 @@ async function sendNewProduct(btn){
     });
 
     if(!response.ok) {
-        alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
+        alert(await response.text());
     } else {
         alert("Der Produkt mit Brand: " + newBrand + ", Preis: " + newPrice + "€, Typ: " + newType + ", Color: " + newColor + " war zum Produktliste hinzugefügt.");
         
@@ -203,7 +203,7 @@ async function submitChangedUser(btn) {
     });
 
     if(!response.ok) {
-        alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
+        alert(await response.text());
     } else {
         document.getElementById('allUsers').replaceChildren();
         loadAllUsers();
@@ -311,7 +311,7 @@ async function sendNewUser(btn){
     });
 
     if(!response.ok) {
-        alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
+        alert(await response.text());
     } else {
         alert("Der User mit Username: " + newName + " war zum Userliste hinzugefügt.");
         
