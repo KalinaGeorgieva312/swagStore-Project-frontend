@@ -66,13 +66,17 @@ async function submitChangedProduct(btn){
     });
 
     if(!response.ok) {
-        console.log("Didn't send.");
         alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
     } else {
-        console.log("Sent.");
         alert("Änderung erfolgreich! Der Produkt mit ID " + idValue + " war geändert.");
         document.getElementById('product-container').replaceChildren();
         loadAllProducts();
+
+        document.getElementById('index').value = '';
+        document.getElementById('brand').value = '';
+        document.getElementById('priceEuro').value = '';
+        document.getElementById('type').value = '';
+        document.getElementById('color').value = '';
     }
 }
 
@@ -118,9 +122,6 @@ async function drawProducts() {
         const li = document.createElement("li");
                 li.id = p.index;
 				li.class = p.index;
-                //console.log(li.class);
-				//li.dataset.index = p.index;
-                //console.log(li.dataset.index);
 				li.textContent = "Index: " + p.index + ", Brand: " + p.brand + ", Price: " + p.priceEuro + "€, Type: " + p.type + ", Color: " + p.color;
                 div.appendChild(li);
                 addButtons(li, p);
@@ -161,11 +162,14 @@ async function sendNewProduct(btn){
     });
 
     if(!response.ok) {
-        console.log("Didn't send.");
         alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
     } else {
-        console.log("Sent.");
         alert("Der Produkt mit Brand: " + newBrand + ", Preis: " + newPrice + "€, Typ: " + newType + ", Color: " + newColor + " war zum Produktliste hinzugefügt.");
+        
+        document.getElementById('newBrand').value = '';
+        document.getElementById('newPrice').value = '';
+        document.getElementById('newType').value = '';
+        document.getElementById('newColor').value = '';
     }
 }
 
@@ -189,7 +193,6 @@ async function submitChangedUser(btn) {
     const adminValue = document.getElementById('dropdownMenu').value;
 
     const changedUser = {id: idValue, userName: usernameValue, balance: balanceValue, Password: pwValue, isAdmin: adminValue};
-    console.log(JSON.stringify(changedUser));
 
     const response = await fetch (urlLocalHost + "/api/admin/changeUser", {
         method: 'POST',
@@ -200,13 +203,16 @@ async function submitChangedUser(btn) {
     });
 
     if(!response.ok) {
-        console.log("Submission failed.");
         alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
     } else {
-        console.log("Sent successfully");
         document.getElementById('allUsers').replaceChildren();
         loadAllUsers();
         alert("Änderung erfolgreich! Der User mit Username " + usernameValue + " war verändert.");
+    
+        document.getElementById('id').value = '';
+        document.getElementById('userName').value = '';
+        document.getElementById('balance').value = '';
+        document.getElementById('pw').value = '';
     }
 }
 
@@ -226,7 +232,6 @@ function drawUsers(){
     users.forEach(u => {
         const li = document.createElement("li");
         li.dataset.balance = u.balance;
-        //console.log(li.dataset.balance);
         li.id = u.userName;
         li.class = u.userName;
         li.textContent = "Username: " + u.userName + ", Admin: " + u.isAdmin + ", Kontostand: " + u.balance + "€";
@@ -293,12 +298,9 @@ async function sendNewUser(btn){
     const newFunds = document.getElementById('newBalance').value;
     const newPassw = document.getElementById('password').value;
     const newDropdown = document.getElementById('dropdown');
-    console.log(newDropdown);
+    
     const yesno = newDropdown.value;
-    console.log(yesno);
-    console.log(JSON.stringify({Username: newName, Balance: newFunds, Password: newPassw, isAdmin: yesno}));
     const newUser = {Username: newName, Balance: newFunds, Password: newPassw, isAdmin: yesno};
-    console.log(newUser);
 
     const response = await fetch (urlLocalHost + "/api/admin/addNewUser", {
         method: 'POST',
@@ -309,10 +311,12 @@ async function sendNewUser(btn){
     });
 
     if(!response.ok) {
-        console.log("Didn't send.");
         alert("Ungültige Anfrage, bitte versuchen Sie es nochmal.");
     } else {
-        console.log("Sent.");
         alert("Der User mit Username: " + newName + " war zum Userliste hinzugefügt.");
+        
+        document.getElementById('newName').value = '';
+        document.getElementById('newBalance').value = '';
+        document.getElementById('password').value = '';
     }
 }
