@@ -91,10 +91,11 @@ async function payment(btn) {
 	const urlCart = '/api/product/payment' + currentUsername;	
 	const url = localHost + urlCart;
 	const result = await fetch(url)
-	updatedBalance = await result.json();
+	updatedBalance = await result.text();
 
 	if(!result.ok){
 		console.log("Didn't get updated balance.")
+		alert ("Nicht genug Guthaben auf User Konto!");
 	} else {
 		console.log(updatedBalance);
 		currentUser.balance = updatedBalance;
