@@ -1,4 +1,5 @@
 let userShoppingCart = [];
+let modifiedArray = [];
 
 loadShoppingCart();
 BalanceInfo();
@@ -9,30 +10,40 @@ async function loadShoppingCart(){
     const cartContainer = document.getElementById("shoppingCartContainer");
     cartContainer.style.fontSize = "130%";
     cartContainer.style.fontFamily = "verdana";
+	cartContainer.style.fontWeight = 'bold';
+	cartContainer.style.marginTop = '20px';
+    cartContainer.style.marginBottom = '20px';
 
-		const cartHtml = document.createElement("div");
-		//cartHtml.textContent = "Hallo, " + key;
-		cartHtml.style.fontWeight = 'bold';
-		cartHtml.style.marginTop = '20px';
-        cartHtml.style.marginBottom = '20px';
+	let modifiedArray = shoppingCartCount();
 
-		userShoppingCart.forEach(i => {
+		modifiedArray.forEach(i => {
 				const li = document.createElement("li");
 				li.style.color =  'darkblue';
                 li.style.marginBottom = '10px';
 				li.textContent = "Index: " + i.index + ", Brand: " + i.brand + ", Type: " + i.type + ", Color: " + i.color + ", Price: " + i.priceEuro + "€";
 				
-				cartHtml.appendChild(li);
+				cartContainer.appendChild(li);
+				addButtons(li, i);
+
 		})
-        cartContainer.appendChild(cartHtml);
 	
     countItems();
 	await displayPrice();
 }
 
+function shoppingCartCount() {
+	const result = Object.values(
+		userShoppingCart.reduce((modified, item) => {
+			modified[item.index] ??= { ...item, count: 0 };
+			modified[item.index].count++;
+			return modified;
+		}, {})
+	);
+	return result;
+}
+
 function countItems() {
-const cartContainer = document.getElementById('shoppingCartContainer');
-const lengthElements = cartContainer.querySelectorAll("li").length;
+const lengthElements = userShoppingCart.length;
 const summary = document.getElementsByClassName('box');
 const overviewHeader = document.getElementById('overview');
 const loggedinUser = activeUser();
@@ -61,13 +72,11 @@ count.textContent = lengthElements + " Artikel";
 
 async function totalPrice() {
 	const loggedinUser = activeUser();
-    //console.log(loggedinUser);
 
 	const urlCart = '/api/product/price' + loggedinUser;	
 	const url = localHost + urlCart;
 	const result = await fetch(url)
 	const price = await result.json();
-	//console.log(price);
 
 	if(!result.ok){
 		console.log("Didn't get price")
@@ -79,7 +88,14 @@ async function totalPrice() {
 async function displayPrice() {
 	const price = await totalPrice();
 	const headerPrice = document.getElementById('sum');
+	const fixedPrice = truncate(price, 2);
+
 	headerPrice.textContent = "Gesamtpreis: " + price + "€";
+}
+
+function truncate(num, decimals) {
+  const scale = 10 ** decimals;
+  return Math.trunc(num * scale) / scale;
 }
 
 async function payment(btn) {
@@ -123,4 +139,87 @@ function BalanceInfo() {
 
 	const currentBalance = document.getElementById('balance');
 	currentBalance.textContent = "Kontostand: " + userBalance + "€";
+}
+
+function addButtons(parentElement, item) {
+	const addMinusButton = document.createElement("button");
+	let counterDisplay = document.createElement("span");
+	let counting = item.count;
+	counterDisplay.textContent = counting;
+
+	counterDisplay.id = item.index;
+	const addPlusButton = document.createElement("button");
+
+	addMinusButton.classList.add("counterElements");
+	addMinusButton.innerText = "-";
+
+	addPlusButton.classList.add("counterElements");
+	addPlusButton.innerText = "+";
+
+	parentElement.appendChild(addMinusButton);
+	parentElement.appendChild(counterDisplay);
+	parentElement.appendChild(addPlusButton);
+
+	addMinusButton.addEventListener("click", async() => {
+		counting--;
+		console.log(counting);
+		counterDisplay.textContent = counting;
+
+		if(counting > 0) {
+			RemovedItem(item);
+			userShoppingCart.length = 0;
+			userShoppingCart = await getShoppingCart();
+			console.log(counterDisplay.id + " " + JSON.stringify(userShoppingCart));
+			await countItems();
+			await displayPrice();
+		
+
+		} else if (counting == 0) {
+			RemovedItem(item);
+			userShoppingCart.length = 0;
+			userShoppingCart = await getShoppingCart();
+			console.log(counterDisplay.id + " " + JSON.stringify(userShoppingCart));
+			parentElement.remove();
+			await countItems();
+			await displayPrice();
+		}
+	});
+
+	addPlusButton.addEventListener("click", async() => {
+		counting++;
+		console.log(counting);
+		counterDisplay.textContent = counting;
+
+		addToShoppingCart(item);
+		sendUserShoppingCart(shoppingCart);
+		userShoppingCart.length = 0;
+		userShoppingCart = await getShoppingCart();
+		console.log(counterDisplay.id + " " + JSON.stringify(userShoppingCart));
+		await countItems();
+		await displayPrice();
+		
+	});
+}
+
+async function RemovedItem(item) {
+	const loggedinUser = activeUser();
+	
+	const request = {
+        Name: loggedinUser,
+        Item: item
+    };
+
+	const response = await fetch (localHost + "/api/product/removeProduct", {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(request)
+    });
+
+    if(!response.ok) {
+        alert(await response.text());
+    } else {
+        
+	}
 }

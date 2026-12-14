@@ -1,6 +1,4 @@
 
-//console.log("Testing");
-
 const localHost = "http://localhost:5118";
 
 let shoppingCart = [];
@@ -9,13 +7,13 @@ let currentShoppingCart = [];
 function addToShoppingCart(product) {
 
     shoppingCart.push(product);
-    console.log(shoppingCart);
+    
 }
 
 
 async function displayCart(btn) {
     console.log("Shopping Cart has been clicked!");
-    await sendUserShoppingCart();
+    await sendUserShoppingCart(shoppingCart);
   
 
     window.location.href = 'shoppingCart.html';
@@ -23,19 +21,17 @@ async function displayCart(btn) {
 
 function activeUser() {
     const token = localStorage.getItem('token');
-    //console.log(token);
     const tokenObject = JSON.parse(token);
     const currentUsername = tokenObject.userName;
     return currentUsername;
 }
 
-async function sendUserShoppingCart() {
+async function sendUserShoppingCart(cart) {
    const loggedinUser = activeUser();
-   console.log(loggedinUser);
 
     const request = {
         Name: loggedinUser,
-        Items: shoppingCart
+        Items: cart
     };
 
     console.log(JSON.stringify(request));
@@ -52,22 +48,22 @@ async function sendUserShoppingCart() {
         console.log("Error! Response failed!")
     } else {
         console.log("ShoppingCart sent successfully!");
+        cart.length = 0;
     }
 }
 
 async function getShoppingCart() {
     const loggedinUser = activeUser();
-    //console.log(loggedinUser);
 
     const urlCart = '/api/product/' + loggedinUser;
     const url = localHost + urlCart
     const result = await fetch(url)
     currentShoppingCart = await result.json();
-    console.log(currentShoppingCart);
     
     if(!result.ok){
         console.log("Empty dictionary!")
     } else {
+        console.log(currentShoppingCart);
     return currentShoppingCart;
     }
 }
