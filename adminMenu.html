@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="icon" type="image/png" href="C:\Users\GeorgievaK\Code\swagstorefrontend\favicon/favicon-96x96.png"/>
+	<link rel="icon" type="image/png" href="favicon/favicon-96x96.png"/>
     <title>swagStore</title>
 </head>
 <body style ="background-color:powderblue;">
@@ -27,7 +27,7 @@
     }
 
     </style>
-    <button id="home" style="background-color: mintcream; cursor: pointer; position: fixed; top: 10px; left: 10px; font-family: verdana;" onclick="location.href = 'C:/Users/GeorgievaK/Code/swagstorefrontend/index.html'">Homepage</button>
+    <button id="home" style="background-color: mintcream; cursor: pointer; position: fixed; top: 10px; left: 10px; font-family: verdana;" onclick="location.href = 'index.html'">Homepage</button>
     <div class="wrapper">
         <button id="changeProduct" style="background-color: mintcream; cursor: pointer; position:absolute; top: 10px; left: 1000px; font-family: verdana;" onclick="visibility('contentContainer')">Produkt ändern</button>
         <button id="addProduct" style="background-color: mintcream; cursor: pointer; position: absolute; top: 10px; left: 1140px; font-family: verdana;" onclick="visibility('addition')">Produkt hinzufügen</button>
@@ -35,7 +35,7 @@
         <button id="addUser" style="background-color: mintcream; cursor: pointer; position: absolute; top: 10px; left: 1420px; font-family: verdana;" onclick="visibility('newUser')">User hinzufügen</button>
     </div>
     <h1 id="adminHeader" style="font-family: verdana; margin-left: 300px; margin-top: 60px;"></h1>
-    <div id="contentContainer" style="display: flex; font-family: verdana;">
+    <div id="contentContainer" class="content" style="display: flex; font-family: verdana;">
         <div id="group1" style="flex:1; position:fixed; width: 800px;">
             <h4 style="font-family: verdana; margin-top: 60px; margin-left: 300px;">Produkteigenschaften ändern:</h4>
             <div class="change" id="productChange">
@@ -104,7 +104,7 @@
 
             <button id="submitChangedUser" style="background-color: mintcream; cursor: pointer; width: 150px; font-family: verdana; margin-top: 10px;" type="submit" onclick="submitChangedUser(this)">Absenden</button>
         </div>  
-    </div>
+
     <div id="group2" style="flex:1; margin-left: 800px;">
             <ul id="allUsers" style="font-family: verdana; color: darkblue; margin-top: 60px; font-size: 120%;"></ul>
         </div>
@@ -113,7 +113,6 @@
     <div id="newUser" class="newProd" style="display: flex; justify-content: center; font-family: verdana;">
         <div id="group1" style="flex:1; position:absolute; align-items: center; width: 800px; top: 150px; left: 350px">
             <h4 style="font-family: verdana; margin-top: 60px;">Füllen Sie die Nutzerdaten aus:</h4>
-
             <label>Username:</label>
             <input/ id = "newName"; autocomplete = "off" style="width: 150px;">
 
@@ -135,6 +134,7 @@
         </div>
     </div>
 
+    
     
 </body>
 
