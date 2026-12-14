@@ -18,7 +18,7 @@ async function displayCart(btn) {
     await sendUserShoppingCart();
   
 
-    window.location.href = 'C:/Users/GeorgievaK/Code/swagstorefrontend/shoppingCart.html';
+    window.location.href = 'shoppingCart.html';
 }
 
 function activeUser() {
