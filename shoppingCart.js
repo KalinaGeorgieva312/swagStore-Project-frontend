@@ -49,6 +49,7 @@ async function sendUserShoppingCart(cart) {
     } else {
         console.log("ShoppingCart sent successfully!");
         cart.length = 0;
+        return response.json();
     }
 }
 

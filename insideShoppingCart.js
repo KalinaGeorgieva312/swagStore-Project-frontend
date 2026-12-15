@@ -162,41 +162,36 @@ function addButtons(parentElement, item) {
 
 	addMinusButton.addEventListener("click", async() => {
 		counting--;
-		console.log(counting);
 		counterDisplay.textContent = counting;
 
 		if(counting > 0) {
-			RemovedItem(item);
 			userShoppingCart.length = 0;
-			userShoppingCart = await getShoppingCart();
+			userShoppingCart = await RemovedItem(item); //send item to be removed to backend
 			console.log(counterDisplay.id + " " + JSON.stringify(userShoppingCart));
-			await countItems();
+			countItems();
 			await displayPrice();
 		
 
 		} else if (counting == 0) {
-			RemovedItem(item);
 			userShoppingCart.length = 0;
-			userShoppingCart = await getShoppingCart();
+			userShoppingCart = await RemovedItem(item);
 			console.log(counterDisplay.id + " " + JSON.stringify(userShoppingCart));
 			parentElement.remove();
-			await countItems();
+			countItems();
 			await displayPrice();
 		}
 	});
 
 	addPlusButton.addEventListener("click", async() => {
 		counting++;
-		console.log(counting);
 		counterDisplay.textContent = counting;
 
-		addToShoppingCart(item);
-		sendUserShoppingCart(shoppingCart);
+		addToShoppingCart(item); //add item to shopping cart
 		userShoppingCart.length = 0;
-		userShoppingCart = await getShoppingCart();
+		userShoppingCart = await sendUserShoppingCart(shoppingCart); 
 		console.log(counterDisplay.id + " " + JSON.stringify(userShoppingCart));
-		await countItems();
-		await displayPrice();
+		countItems(); //update total item count
+		await displayPrice(); //update price display
 		
 	});
 }
@@ -220,6 +215,6 @@ async function RemovedItem(item) {
     if(!response.ok) {
         alert(await response.text());
     } else {
-        
+        return response.json();
 	}
 }
