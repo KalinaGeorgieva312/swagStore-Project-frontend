@@ -156,9 +156,22 @@ function addButtons(parentElement, item) {
 	addPlusButton.classList.add("counterElements");
 	addPlusButton.innerText = "+";
 
+	const removeAll = document.createElement("button");
+	removeAll.classList.add("counterElements");
+	removeAll.style.height = "30px";
+	removeAll.style.verticalAlign = "middle";
+
+	const img = document.createElement('img');
+		img.src = "images\\bin.jpg"
+		img.style.width = "20px";
+		img.style.height = "auto";
+
+		removeAll.appendChild(img);
+
 	parentElement.appendChild(addMinusButton);
 	parentElement.appendChild(counterDisplay);
 	parentElement.appendChild(addPlusButton);
+	parentElement.appendChild(removeAll);
 
 	addMinusButton.addEventListener("click", async() => {
 		counting--;
@@ -194,6 +207,16 @@ function addButtons(parentElement, item) {
 		await displayPrice(); //update price display
 		
 	});
+
+	removeAll.addEventListener("click", async() => {
+		counting = 0;
+		userShoppingCart.length = 0;
+		userShoppingCart = await RemoveByIndex(item);
+		console.log(userShoppingCart);
+		parentElement.remove();
+		countItems();
+		await displayPrice();
+	});
 }
 
 async function RemovedItem(item) {
@@ -216,5 +239,28 @@ async function RemovedItem(item) {
         alert(await response.text());
     } else {
         return response.json();
+	}
+}
+
+async function RemoveByIndex(item) {
+	const loggedinUser = activeUser();
+
+	const request = {
+		Name: loggedinUser,
+		Item: item
+	};
+
+	const response = await fetch (localHost + "/api/product/removeByIndex", {
+		method: 'DELETE',
+		headers: {
+			'Content-Type': 'application/json'
+		},
+		body: JSON.stringify(request)
+	});
+
+	if(!response.ok) {
+		alert(await response.text());
+	} else {
+		return response.json();
 	}
 }
