@@ -4,136 +4,119 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="icon" type="image/png" href="favicon/favicon-96x96.png"/>
+    <link rel="stylesheet" href="Styles.css">
     <title>swagStore</title>
 </head>
+
 <body style ="background-color:powderblue;">
-	<style>   
-
-    .change {
-        display: flex;
-	    flex-direction: column;
-        align-items: left;
-        margin-left: 300px;
-    }
-    
-    input{
-        display: block;
-        width: 150px;
-        margin-bottom: 10px;
-    }
-
-    .wrapper{
-        text-align: center;
-    }
-
-    </style>
-    <button id="home" style="background-color: mintcream; cursor: pointer; position: fixed; top: 10px; left: 10px; font-family: verdana;" onclick="location.href = 'index.html'">Homepage</button>
+	
+    <button id="home" class="homeBtn adminButtons" onclick="location.href = 'index.html'">Homepage</button>
     <div class="wrapper">
-        <button id="changeProduct" style="background-color: mintcream; cursor: pointer; position:absolute; top: 10px; left: 1000px; font-family: verdana;" onclick="visibility('contentContainer')">Produkt ändern</button>
-        <button id="addProduct" style="background-color: mintcream; cursor: pointer; position: absolute; top: 10px; left: 1140px; font-family: verdana;" onclick="visibility('addition')">Produkt hinzufügen</button>
-        <button id="changeUser" style="background-color: mintcream; cursor: pointer; position: absolute; top: 10px; left: 1305px; font-family: verdana;" onclick="visibility('switch')">User ändern</button>
-        <button id="addUser" style="background-color: mintcream; cursor: pointer; position: absolute; top: 10px; left: 1420px; font-family: verdana;" onclick="visibility('newUser')">User hinzufügen</button>
+        <button id="changeProduct" class="adminButtons" onclick="visibility('contentContainer')">Produkt ändern</button>
+        <button id="addProduct" class="adminButtons" onclick="visibility('addition')">Produkt hinzufügen</button>
+        <button id="changeUser" class="adminButtons" onclick="visibility('switch')">User ändern</button>
+        <button id="addUser" class="adminButtons" onclick="visibility('newUser')">User hinzufügen</button>
     </div>
-    <h1 id="adminHeader" style="font-family: verdana; margin-left: 300px; margin-top: 60px;"></h1>
-    <div id="contentContainer" class="content" style="display: flex; font-family: verdana;">
-        <div id="group1" style="flex:1; position:fixed; width: 800px;">
-            <h4 style="font-family: verdana; margin-top: 60px; margin-left: 300px;">Produkteigenschaften ändern:</h4>
+    <h1 id="adminHeader" class="adminMenuHeader"></h1>
+    <div id="contentContainer" class="content">
+        <div id="group1">
+            <h2 class="adminMenuH2">Produkteigenschaften ändern:</h2>
             <div class="change" id="productChange">
-                <label>Produkt ID:</label>
-                    <input/ id = "index"; autocomplete = "off" style="width: 150px;">
+                    <label>Produkt ID:</label>
+                    <input/ id = "index"; autocomplete = "off" class="adminMenuInput">
                     <label>Brand:</label>
-                    <input/ id = "brand"; autocomplete = "off" style="width: 150px;">
+                    <input/ id = "brand"; autocomplete = "off" class="adminMenuInput">
 
                     <label>Preis (€):</label>
-                    <input/ id = "priceEuro"; autocomplete = "off" style="width: 150px;">
+                    <input/ id = "priceEuro"; autocomplete = "off" class="adminMenuInput">
 
                     <label>Typ:</label>
-                    <input/ id = "type"; autocomplete = "off" style="width: 150px;">
+                    <input/ id = "type"; autocomplete = "off" class="adminMenuInput">
 
                     <label>Farbe:</label>
-                    <input/ id = "color"; autocomplete = "off" style="width: 150px;">
-                    <button id="submitProduct" style="background-color: mintcream; cursor: pointer; font-family: verdana; width: 150px;" type="submit" onclick="submitChangedProduct(this)">Absenden</button>
+                    <input/ id = "color"; autocomplete = "off" class="adminMenuInput">
+                    <button id="submitProduct" type="submit" class="adminButtons" onclick="submitChangedProduct(this)">Absenden</button>
             </div>
         </div>
 
-        <div id="group2" style="flex:1; margin-left: 800px;">
-        <ul id="product-container" style="font-family: verdana; color: darkblue; margin-top: 60px; font-size: 120%;"></ul>
+        <div id="group2">
+        <ul id="product-container" class="lists"></ul>
         </div>
     </div>
 
-    <div id="addition" class="newProd" style="display: flex; justify-content: center; font-family: verdana;">
-        <div id="group1" style="flex:1; position:absolute; align-items: center; width: 800px; top: 150px; left: 350px">
-            <h4 style="font-family: verdana; margin-top: 60px;">Füllen Sie die Produkteigenschaften aus:</h4>
+    <div id="addition" class="newProd">
+        <div id="group1" class="group3">
+            <h4>Füllen Sie die Produkteigenschaften aus:</h4>
             <label>Brand:</label>
-            <input/ id = "newBrand"; autocomplete = "off" style="width: 150px;">
+            <input/ id = "newBrand"; autocomplete = "off" class="adminMenuInput">
 
             <label>Preis (€):</label>
-            <input/ id = "newPrice"; autocomplete = "off" style="width: 150px;">
+            <input/ id = "newPrice"; autocomplete = "off" class="adminMenuInput">
 
             <label>Typ:</label>
-            <input/ id = "newType"; autocomplete = "off" style="width: 150px;">
+            <input/ id = "newType"; autocomplete = "off" class="adminMenuInput">
 
             <label>Farbe:</label>
-            <input/ id = "newColor"; autocomplete = "off" style="width: 150px;">
-            <button id="submitNewProduct" style="background-color: mintcream; cursor: pointer; font-family: verdana; width: 150px;" type="submit" onclick="sendNewProduct(this)">Absenden</button>
+            <input/ id = "newColor"; autocomplete = "off" class="adminMenuInput">
+            <button id="submitNewProduct" type="submit" class="adminButtons" onclick="sendNewProduct(this)">Absenden</button>
         </div>
     </div>
 
-    <div id="switch" class="switchUser" style="display: flex; font-family: verdana;">
-        <div id="group1" style="flex:1; position: absolute; align-items: center; margin-left: 300px;">
-            <h4 style="font-family: verdana; margin-top: 60px;">Nutzerdaten ändern:</h4>
+    <div id="switch" class="switchUser">
+        <div id="group1" class="adminGroup1">
+            <h4 class="header4">Nutzerdaten ändern:</h4>
             <label>Id:</label>
-            <input/ id="id"; autocomplete="off" style="width: 150px;">
+            <input/ id="id"; autocomplete="off" class="adminMenuInput">
             
             <label>Username:</label>
-            <input/ id = "userName"; autocomplete = "off" style="width: 150px;">
+            <input/ id = "userName"; autocomplete = "off" class="adminMenuInput">
 
             <label>Kontostand:</label>
-            <input/ id = "balance"; autocomplete = "off" style="width: 150px;">
+            <input/ id = "balance"; autocomplete = "off" class="adminMenuInput">
 
             <label>Password:</label>
-            <input/ id = "pw"; autocomplete = "off" style="width: 150px;" type="password">
+            <input/ id = "pw"; autocomplete = "off" type="password" class="adminMenuInput">
 
             <label>Admin-Konto:</label>
-            <div class="select" style="width:300px;">
+            <div class="select">
                 <select id="dropdownMenu">
                     <option value="false">Nein</option>
                     <option value="true">Ja</option>
                 </select>
             </div>
 
-            <button id="submitChangedUser" style="background-color: mintcream; cursor: pointer; width: 150px; font-family: verdana; margin-top: 10px;" type="submit" onclick="submitChangedUser(this)">Absenden</button>
+            <button id="submitChangedUser" type="submit" class="adminButtons" onclick="submitChangedUser(this)">Absenden</button>
         </div>  
 
-    <div id="group2" style="flex:1; margin-left: 800px;">
-            <ul id="allUsers" style="font-family: verdana; color: darkblue; margin-top: 60px; font-size: 120%;"></ul>
+        <div id="group2" class="group4">
+            <ul id="allUsers" class="lists"></ul>
         </div>
     </div>
 
-    <div id="newUser" class="newProd" style="display: flex; justify-content: center; font-family: verdana;">
-        <div id="group1" style="flex:1; position:absolute; align-items: center; width: 800px; top: 150px; left: 350px">
-            <h4 style="font-family: verdana; margin-top: 60px;">Füllen Sie die Nutzerdaten aus:</h4>
+    <div id="newUser" class="newProd">
+        <div id="group1" class="group3">
+            <h4>Füllen Sie die Nutzerdaten aus:</h4>
             <label>Username:</label>
-            <input/ id = "newName"; autocomplete = "off" style="width: 150px;">
+            <input/ id = "newName"; autocomplete = "off" class="adminMenuInput">
 
             <label>Kontostand:</label>
-            <input/ id = "newBalance"; autocomplete = "off" style="width: 150px;">
+            <input/ id = "newBalance"; autocomplete = "off" class="adminMenuInput">
 
             <label>Password:</label>
-            <input/ id = "password"; autocomplete = "off" style="width: 150px;" type="password">
+            <input/ id = "password"; autocomplete = "off" type="password" class="adminMenuInput">
 
             <label>Admin-Konto:</label>
-            <div class="custom-select" style="width:300px;">
+            <div class="custom-select">
                 <select id="dropdown">
                     <option value="false">Nein</option>
                     <option value="true">Ja</option>
                 </select>
             </div>
 
-            <button id="submitProduct" style="background-color: mintcream; cursor: pointer; font-family: verdana; width: 150px; margin-top: 10px;" type="submit" onclick="sendNewUser(this)">Absenden</button>
+            <button id="submitProduct" type="submit" class="adminButtons" onclick="sendNewUser(this)">Absenden</button>
         </div>
     </div>
-
+    
     
     
 </body>

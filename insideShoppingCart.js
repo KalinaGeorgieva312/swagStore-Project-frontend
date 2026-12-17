@@ -8,18 +8,12 @@ async function loadShoppingCart(){
 	userShoppingCart = await getShoppingCart();
 
     const cartContainer = document.getElementById("shoppingCartContainer");
-    cartContainer.style.fontSize = "130%";
-    cartContainer.style.fontFamily = "verdana";
-	cartContainer.style.fontWeight = 'bold';
-	cartContainer.style.marginTop = '20px';
-    cartContainer.style.marginBottom = '20px';
 
 	let modifiedArray = shoppingCartCount();
 
 		modifiedArray.forEach(i => {
 				const li = document.createElement("li");
-				li.style.color =  'darkblue';
-                li.style.marginBottom = '10px';
+				li.className = "listElements";
 				li.textContent = "Index: " + i.index + ", Brand: " + i.brand + ", Type: " + i.type + ", Color: " + i.color + ", Price: " + i.priceEuro + "€";
 				
 				cartContainer.appendChild(li);
@@ -113,10 +107,7 @@ async function payment(btn) {
 		console.log("Didn't get updated balance.")
 		alert ("Nicht genug Guthaben auf User Konto!");
 	} else {
-		console.log(updatedBalance);
 		currentUser.balance = updatedBalance;
-		console.log(currentUser.balance);
-		console.log(currentUser);
 		localStorage.removeItem('token');
 		localStorage.setItem('token', JSON.stringify(currentUser));
 		const cartContainer = document.getElementById('shoppingCartContainer');
@@ -158,13 +149,10 @@ function addButtons(parentElement, item) {
 
 	const removeAll = document.createElement("button");
 	removeAll.classList.add("counterElements");
-	removeAll.style.height = "30px";
-	removeAll.style.verticalAlign = "middle";
 
 	const img = document.createElement('img');
 		img.src = "images\\bin.jpg"
-		img.style.width = "20px";
-		img.style.height = "auto";
+		img.className = "cartBtnImage";
 
 		removeAll.appendChild(img);
 
@@ -180,7 +168,6 @@ function addButtons(parentElement, item) {
 		if(counting > 0) {
 			userShoppingCart.length = 0;
 			userShoppingCart = await RemovedItem(item); //send item to be removed to backend
-			console.log(counterDisplay.id + " " + JSON.stringify(userShoppingCart));
 			countItems();
 			await displayPrice();
 		
@@ -188,7 +175,6 @@ function addButtons(parentElement, item) {
 		} else if (counting == 0) {
 			userShoppingCart.length = 0;
 			userShoppingCart = await RemovedItem(item);
-			console.log(counterDisplay.id + " " + JSON.stringify(userShoppingCart));
 			parentElement.remove();
 			countItems();
 			await displayPrice();
@@ -202,7 +188,6 @@ function addButtons(parentElement, item) {
 		addToShoppingCart(item); //add item to shopping cart
 		userShoppingCart.length = 0;
 		userShoppingCart = await sendUserShoppingCart(shoppingCart); 
-		console.log(counterDisplay.id + " " + JSON.stringify(userShoppingCart));
 		countItems(); //update total item count
 		await displayPrice(); //update price display
 		
@@ -212,7 +197,6 @@ function addButtons(parentElement, item) {
 		counting = 0;
 		userShoppingCart.length = 0;
 		userShoppingCart = await RemoveByIndex(item);
-		console.log(userShoppingCart);
 		parentElement.remove();
 		countItems();
 		await displayPrice();

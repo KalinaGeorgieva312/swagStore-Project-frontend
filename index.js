@@ -85,12 +85,6 @@ async function loadAllProducts(){
 	groupedProducts = groupProducts(items);
 	
 	drawProducts();
-
-	const div = document.getElementById("product-container");
-	
-	div.style.fontFamily = "verdana";
-	div.style.color = "darkblue";
-	div.style.fontSize = "130%";
 	
 	
 	// for( let i = 0; i < products.length; i++){
@@ -141,9 +135,6 @@ function drawProducts(){
 
 	Object.entries(groupedProducts).forEach(([key, value]) => {
 		const html = document.createElement("div");
-		html.textContent = key + ":";
-		html.style.fontWeight = 'bold';
-		html.style.marginTop = '20px';
 		const html1 = document.createElement("div");
 
 		if(checkmarked.includes(key)) {
@@ -160,7 +151,6 @@ function drawProducts(){
 				
 				html1.appendChild(li);
 			}
-			//console.log(li);
 		});
 		div.appendChild(html);
 		div.appendChild(html1);
@@ -215,8 +205,6 @@ async function buttonClick(inputUsername, inputPassword) {
 			localStorage.setItem("token", astring);
 			const stringToken = localStorage.getItem("token");
 			console.log(JSON.parse(stringToken));
-			//sendCurrentUser();
-			headerFilter.style.display = 'block';
 			const uName = document.getElementsByClassName("group1");
 			for(let i=0; i < uName.length; i++) {
 			uName[i].style.display = 'none';
@@ -227,10 +215,8 @@ async function buttonClick(inputUsername, inputPassword) {
 			}
 			const logB = document.getElementById("loginButton");
 			logB.style.display = 'none';
-			//getBrands();
 			loadAllProducts();
 			getTypes();
-			//loadAllProducts().then(getBrands()).then(getTypes())
 			inputUsername = document.getElementById('password').value = '';
 			const filterGroup = document.getElementsByClassName("filterByPrice");
 			for (let i = 0; i < filterGroup.length; i++) {
@@ -280,7 +266,6 @@ function stayLoggedIn() {
 		logB.style.display = 'none';
 		loadAllProducts();
 		getTypes();
-		//loadAllProducts().then(getBrands()).then(getTypes())
 		const filterGroup = document.getElementsByClassName("filterByPrice");
 		for (let i = 0; i < filterGroup.length; i++) {
 			filterGroup[i].style.display = 'flex';
@@ -291,7 +276,7 @@ function stayLoggedIn() {
 				cartElements[i].style.display = 'flex';
 			}
 		const buttonLogout = document.getElementById("logoutBtn");
-		buttonLogout.style.display = '';
+		buttonLogout.style.display = 'block';
 	}
 }
 
@@ -322,15 +307,14 @@ function logOut(btn) {
 		for(let i=0; i < pwd.length; i++) {
 			pwd[i].style.display = 'flex';
 		}
-		const logB = document.getElementById("loginButton");
-		logB.style.display = 'block';
-		logB.style.textAlign = 'center';
 		const cartElements = document.getElementsByClassName("Cart");
 			for(let i = 0; i < cartElements.length; i++) {
 				cartElements[i].style.display = 'none';
 			}
 		const adminButton = document.getElementById('admin');
 		adminButton.style.display = 'none';
+		const logB = document.getElementById("loginButton");
+		logB.style.display = 'block';
 	}
 }
 
@@ -437,7 +421,6 @@ async function getTypes() {
 		
 		checkboxTypes.type = 'checkbox';
 		checkboxTypes.name = 'type';
-		//checkboxTypes.value = ''; //do a filter function (get products list and filter it)
 		
 		label2.textContent = " " + type;
 		label2.appendChild(checkboxTypes);
@@ -465,6 +448,7 @@ function images(parentElement) {
 	var allImages = document.createElement('img');
 			allImages.src = "";
 			allImages.alt = "";
+			allImages.className = "productImages";
 			if (parentElement.class === "Jackebrown") {
 				allImages.src = "images\\brownjacket.jpg";
 				allImages.alt = "brown jacket";
@@ -488,10 +472,6 @@ function images(parentElement) {
 			if(allImages.src != null) {
 				parentElement.appendChild(allImages);
 			}
-				allImages.style.width = "300px";
-				allImages.style.height = "auto";
-				allImages.style.display = 'block';
-				allImages.style.margin = '0 auto';
 }
 
 function filterInput() {
@@ -510,28 +490,18 @@ function addBasketButton(parentElement, product){
 
 	const addButton = document.createElement("button");
 	const imgs = document.createElement('img');
+		imgs.className = "buttonImages";
 		imgs.src = "images\\shoppingCart.jpg"
-		imgs.style.width = "20px";
-		imgs.style.height = "auto";
+		
 		addButton.appendChild(imgs);
 
-		addButton.style.width = "50px";
-		addButton.style.padding = "6px 12px";
-  		addButton.style.marginRight = "8px";      
-  		addButton.style.verticalAlign = "middle";
-		addButton.style.borderRadius = "4px";
-		addButton.style.border = "1px solid black";
+		addButton.className = "productButtons mainPageButtons";
 
 	addButton.addEventListener("click", () => {
-
-		//Call function in Shopping Cart js to add the prdoct
 		
 		addToShoppingCart(product);
 
 	});
 
 	parentElement.appendChild(addButton);
-	//ADD to parentElement
-
-	//console.log(parentElement, product)
 }

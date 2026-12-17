@@ -244,20 +244,13 @@ function drawUsers(){
 function addButtons(parentElement, obj){
 
 	const addButton = document.createElement("button");
+    addButton.className = "adminProductBtns";
+
 	const imgs = document.createElement('img');
 		imgs.src = "images//buttons.jpg";
-		imgs.style.width = "20px";
-		imgs.style.height = "auto";
-		addButton.appendChild(imgs);
+		imgs.className = "adminBtnImages";
 
-		addButton.style.width = "50px";
-		addButton.style.padding = "6px 12px";
-  		addButton.style.marginLeft = "8px";      
-	
-        addButton.style.cursor = "pointer";
-        addButton.style.backgroundColor = "mintcream";
-        addButton.style.marginTop = "10px";
-        addButton.style.marginBottom = "10px";
+		addButton.appendChild(imgs);
 
 	addButton.addEventListener("click", () => {
         //key is the property name of the object, e.g priceEuro; value is the value assigned to the property, e.g 20€
@@ -286,7 +279,7 @@ function hide(){
         div = document.getElementById(divId);
 
         if(visibleDivId === divId) {
-            div.style.display = "block";
+            div.style.display = "flex";
         } else {
             div.style.display = "none";
         }

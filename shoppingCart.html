@@ -4,86 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="icon" type="image/png" href="favicon/favicon-96x96.png"/>
+    <link rel="stylesheet" href="Styles.css">
     <title>swagStore</title>
 </head>
+
 <body style ="background-color:powderblue;">
-	<style>
-
-        .headers {
-            display: inline-flex;
-            justify-content: left;
-            gap: 20px;
-            align-items: center;
-            padding: 20px;
-            vertical-align: bottom;
-            align-self: flex-end;
-            margin-left: 300px;
-            padding-top: 50px;
-        }
-
-        .box {
-            display: none;
-            justify-content: center;
-            border: 1px solid black;
-            padding: 20px;
-            background-color: aliceblue;
-            width: 400px;
-            margin: 60px auto;
-            padding: 10px;
-            flex-direction: column;
-        }
-
-        .mainContent {
-            display: flex;
-        }
-
-        h3 {
-            text-align: center;
-            text-decoration: underline;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 3px;
-        }
-
-        p {
-            position: fixed;
-            top: 55px;    
-            right: 320px;  
-            font-size: 20px;
-            font-family: verdana;
-            color: black;
-            z-index: 1000;
-        }
-
-        .counterElements {
-            display: inline-block;
-            justify-content: center;
-            align-items: center;
-            height: 25px;
-            box-sizing: border-box;
-            padding: 0 12px;
-            margin: 10px 8px;
-            cursor: pointer;
-            background-color: mintcream;
-        }
-
-        #counting {
-            color: black;
-        }
-
-    </style>
-    <button id="home" style="background-color: mintcream; cursor: pointer; position: fixed; top: 10px; left: 10px; font-family: verdana;" onclick="location.href = 'index.html'">Homepage</button>
-    <div class="headers" style="clear:both">
-    <h1 id="header" style="font-family:verdana; margin: 0;"></h1>
-    <h1 id="count" style="color: black; font-family: Verdana; margin: 0; min-width: 0; flex-shrink: 2; margin-left: 10px;"></h1>
-    <p id="balance"></p>
+	
+    <button id="home" class="homeButton" class="cartButtons" onclick="location.href = 'index.html'">Homepage</button>
+    <div class="headers">
+    <h1 id="header"></h1>
+    <h1 id="count"></h1>
+    <p id="balance" class="cartParagraph"></p>
     </div>
     <div class="mainContent">
-    <ul id="shoppingCartContainer" style="margin-left: 300px; margin-top: 40px;" onload="getDictionary()"></ul>
+    <ul id="shoppingCartContainer" onload="getDictionary()"></ul>
     <div class="box">
-        <h3 id="overview" style="font-family: verdana; align-items: center;"></h3>
-        <h4 id="discount" style="font-family: verdana; align-items: flex-start; padding-left: 20px;"></h4>
-        <h4 id="sum" style="font-family: verdana; align-items: flex-start; padding-left: 20px;"></h4>
-        <button id="pay" style="background-color: mintcream; cursor: pointer; font-family: verdana;" onclick='payment(this)'>Bezahlen</button>
+        <h3 id="overview" class="cartHeader"></h3>
+        <h4 id="discount"></h4>
+        <h4 id="sum"></h4>
+        <button id="pay" class="cartButtons" onclick='payment(this)'>Bezahlen</button>
 
     </div>
     </div>
