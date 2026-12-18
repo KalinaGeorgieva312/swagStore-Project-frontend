@@ -5,16 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="icon" type="image/png" href="favicon/favicon-96x96.png"/>
 	<link rel="stylesheet" href="Styles.css">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <title>swagStore</title>
 </head>
 
-<body style ="background-color:powderblue;">
+<body class="bg-light">
 	
-    <h1 class="mainPageHeader">Willkommen im swagStore</h1>
-	<div class = "currentTime">
-		<div id = "datetime";></div>
+	<div class="row">
+		<div class = "text-end h6">
+		<small id = "datetime";></small>
+		</div>
 	</div>
-	<button id="admin" class="adminBtn mainPageButtons" onclick="location.href = 'adminMenu.html'">Admin Menu</button>
+
+	<nav class="navbar navbar-expand-lg bg-secondary">
+		<div class="container-fluid" style="margin-left: 300px;">
+			<ul class="navbar-nav">
+				<li class="nav-item">
+					<a class="nav-link text-light" style="font-family: Georgia; font-weight: bold;">swagStore</a>
+				</li>
+				<li class="nav-item active">
+					<a class="nav-link text-light active" style="background-color: #495057;">Startseite</a>
+				</li>
+				<button id="admin" class="btn btn-secondary" onclick="location.href = 'adminMenu.html'">Admin Menu</button>
+			
+			
+				<button id = "basket" class="btn btn-secondary" onclick="displayCart(this)">Warenkorb</button>
+			
+				<button id = "logoutBtn"; class="btn btn-secondary" onclick="logOut(this)">Abmelden</button>
+			
+			</ul>
+		</div>
+	</nav>
+	
+	<div class = "form-group">
+		<h2 id = "header-small"; class="mainPageH2"></h2>
+		<h3 id = "headerFilter" class="mainPageH3";>Filtern nach Brand oder Type:</h3>
+	</div>
+
+	<div class="container-fluid">
+		<div class = "row">
+			<div id="brandContainer" class="col text-start"></div>
+			<div id="typeContainer" class="col text-end"></div>
+		</div>
+	</div>
+
+	<div class = "filterByPrice">
+		<label for="priceFilter" class="mainPageLabel">Filtern nach Preis:</label>
+		<input id = "priceFilter" autocomplete = "off" type = "text" step = "any" class="mainPageInput">
+		<button id = "filterBtn" class="priceBtn mainPageButtons" onclick="drawProducts()">Filtern</button>
+	</div>
+	
+	<div class="mainDatabase">
+		<h4 id="brandName"></h4>
+		<ul id="product-container"></ul>
+	</div>
 	<div class = "form-group">
 		<div class ="group1">
 			<label class="mainPageLabel">Username:</label>
@@ -25,27 +70,6 @@
 			<input/ id = "password"; autocomplete = "off"; type = "password" class="mainPageInput">
 		</div>
 		<button id = "loginButton"; class="mainPageButtons" onclick ="document.getElementById('logoutBtn')">Einloggen</button>
-		<button id = "logoutBtn"; class="logout mainPageButtons" onclick="logOut(this)">Abmelden</button>
-	</div>
-	<div class = "form-group">
-		<h2 id = "header-small"; class="mainPageH2"></h2>
-		<h3 id = "headerFilter" class="mainPageH3";>Filtern nach Brand oder Type:</h3>
-	</div>
-	<div class = "categories">
-		<div id="brandContainer"></div> 
-		<div id="typeContainer"></div>
-	</div>
-	<div class = "filterByPrice">
-		<label for="priceFilter" class="mainPageLabel">Filtern nach Preis:</label>
-		<input id = "priceFilter" autocomplete = "off" type = "text" step = "any" class="mainPageInput">
-		<button id = "filterBtn" class="priceBtn mainPageButtons" onclick="drawProducts()">Filtern</button>
-	</div>
-	<div class = "Cart">
-		<button id = "basket" class="mainPageButtons" onclick="displayCart(this)">Warenkorb</button>
-	</div>
-	<div class="mainDatabase">
-		<h4 id="brandName"></h4>
-		<ul id="product-container"></ul>
 	</div>
 	
 	

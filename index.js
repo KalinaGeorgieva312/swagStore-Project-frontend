@@ -180,6 +180,7 @@ async function buttonClick(inputUsername, inputPassword) {
 		inputPassword = document.getElementById('password').value;
 		const buttonLogout = document.getElementById("logoutBtn");
 		buttonLogout.style.display = 'none';
+		const cartBtn = document.getElementById('basket');
 		
 		const response = await fetch (urlLocalHost + "/api/user/login", {
 			method: 'POST',
@@ -198,7 +199,9 @@ async function buttonClick(inputUsername, inputPassword) {
 			const adminProperty = JSON.parse(currentUser.isAdmin);
 			if(adminProperty === true){
 				const adminButton = document.getElementById('admin');
-				adminButton.style.display = 'block';
+				adminButton.classList.remove("d-none");
+				adminButton.classList.add("d-block");
+				//adminButton.style.display = 'block';
 			}
 			console.log(JSON.stringify(currentUser));
 			const astring = JSON.stringify(currentUser);
@@ -229,11 +232,15 @@ async function buttonClick(inputUsername, inputPassword) {
 			}
 			const buttonLogout = document.getElementById("logoutBtn");
 			buttonLogout.style.display = 'block';
+			cartBtn.classList.remove("d-none");
+			cartBtn.classList.add("d-block");
 		}
 }
 
 function stayLoggedIn() {
 	const currentUser = localStorage.getItem("token");
+	const adminButton = document.getElementById('admin');
+	const cartBtn = document.getElementById('basket');
 	
 	if(currentUser == null) {
 		alert("Bitte melden Sie sich an.");
@@ -245,14 +252,19 @@ function stayLoggedIn() {
 			}
 		const buttonLogout = document.getElementById("logoutBtn");
 		buttonLogout.style.display = 'none';
+		adminButton.classList.add("d-none");
+		cartBtn.classList.add("d-none");
 	}
 	else {
 		const stringToken = localStorage.getItem("token");
 			const currentUser = JSON.parse(stringToken);
 			const adminProperty = JSON.parse(currentUser.isAdmin);
 			if(adminProperty === true){
-				const adminButton = document.getElementById('admin');
-				adminButton.style.display = 'block';
+				adminButton.classList.add("d-block");
+				//adminButton.style.display = 'block';
+			} else {
+				adminButton.classList.remove("d-block");
+				adminButton.classList.add("d-none");
 			}
 		const uName = document.getElementsByClassName("group1");
 		for(let i=0; i < uName.length; i++) {
@@ -277,6 +289,8 @@ function stayLoggedIn() {
 			}
 		const buttonLogout = document.getElementById("logoutBtn");
 		buttonLogout.style.display = 'block';
+		cartBtn.classList.remove("d-none");
+		cartBtn.classList.add("d-block");
 	}
 }
 
@@ -312,16 +326,20 @@ function logOut(btn) {
 				cartElements[i].style.display = 'none';
 			}
 		const adminButton = document.getElementById('admin');
-		adminButton.style.display = 'none';
+		adminButton.classList.add("d-none");
+		//adminButton.style.display = 'none';
 		const logB = document.getElementById("loginButton");
 		logB.style.display = 'block';
+		const cartBtn = document.getElementById('basket');
+		cartBtn.classList.remove("d-block");
+		cartBtn.classList.add("d-none");
 	}
 }
 
 function showCurrentTime() {
 	const now = new Date();
 	const dateString = now.toLocaleString();
-	document.getElementById("datetime").textContent = "Datum & Uhrzeit: " + dateString;
+	document.getElementById("datetime").textContent = dateString;
 }
 
 async function getBrands() {
@@ -434,7 +452,7 @@ function headerProductNum() {
 	const lengthProducts = div.querySelectorAll("li").length;
 
 	const header = document.getElementById("header-small");
-	header.textContent = "Hier sind unsere " + lengthProducts + " Produkte:";
+	header.textContent = "Unsere " + lengthProducts + " Produkte:";
 	headerFilter.textContent = "Filtern nach Brand oder Type:"
 	headerFilter.style.display = 'block';
 	
