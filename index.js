@@ -371,10 +371,12 @@ async function displayBrands() {
 }
 
 function checkboxesBrand(groupBrand) {
-	const container = document.getElementById('brandContainer');
+	const ul = document.getElementById('brandContainer');
 	console.log(groupBrand);
 	
 	groupBrand.forEach(eachbrand => {
+		const li = document.createElement("li");
+		li.classList.add("dropdown-item");
 		const label = document.createElement('label');
 		const checkboxBrands = document.createElement('input');
 		
@@ -413,7 +415,8 @@ function checkboxesBrand(groupBrand) {
 		label.textContent = " " + eachbrand;
 		label.appendChild(checkboxBrands);
 		
-		container.appendChild(label);
+		li.appendChild(label);
+		ul.appendChild(li);
 	});
 }
 
